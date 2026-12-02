@@ -238,6 +238,19 @@ const emptyText = computed(() => {
       </div>
     </div>
 
+    <!-- Gmail / the server stopped accepting the app: nothing new arrives until the account is reconnected. -->
+    <div
+      v-if="activeAccount && (activeAccount.sync_status === 'needs_reauth' || activeAccount.sync_status === 'disconnected')"
+      class="flex flex-wrap items-center gap-3 border-y border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/60 dark:text-red-200"
+    >
+      <span class="min-w-0 flex-1">
+        <strong>New mail is not being fetched</strong>: {{ activeAccount.provider === 'gmail' ? 'Gmail' : 'the mail server' }} disconnected {{ activeAccount.email }}
+        <template v-if="activeAccount.last_synced_at"> (last fetched {{ new Date(activeAccount.last_synced_at).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) }})</template>.
+        Reconnect the account; nothing is deleted.
+      </span>
+      <NuxtLink to="/accounts" class="shrink-0 rounded-full bg-red-600 px-4 py-1.5 font-medium text-white hover:bg-red-700">Reconnect</NuxtLink>
+    </div>
+
     <div v-if="mailbox.listError.value" class="border-b border-red-200 bg-red-50 px-4 py-2 text-xs text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
       {{ mailbox.listError.value }}
     </div>

@@ -25,7 +25,11 @@
   </div>
   <script>
     // The sign-in tab was opened by Sovera Mail: close it so the user is back in the app.
-    setTimeout(function () { window.close(); }, 1500);
+    // Where the browser keeps the tab open (it was not opened by a script), go back to the app instead.
+    setTimeout(function () {
+      window.close();
+      setTimeout(function () { window.location.href = @json($returnUrl); }, 300);
+    }, {{ $ok ? 1500 : 4000 }});
   </script>
 </body>
 </html>
